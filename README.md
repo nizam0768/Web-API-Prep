@@ -7,7 +7,7 @@
 5. [How do you configure a Web API to use HTTPS only?](#How-do-you-configure-a-Web-API-to-use-HTTPS-only)
 6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#How-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
 7. [In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a pfx file?](#In-ASP.NET-Core-Web-API-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-pfx-file)
-8.  [What is mutual TLS (mTLS), and when would you use it in an API?](#What-is-mutual-TLS-(mTLS)-and-when-would-you-use-it-in-an-API)
+8.  [What is mutual TLS (mTLS) and when would you use it in an API?](#What-is-mutual-TLS-(mTLS)-and-when-would-you-use-it-in-an-API)
 
 What do you mean by ASP.NET Web API?
 
@@ -225,7 +225,7 @@ To install and bind an SSL certificate in IIS for a Web API project, you first *
 
 ---
 
-### In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a .pfx file?
+### In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a pfx file?
 
 In ASP.NET Core Web API, you can configure **Kestrel** to use an SSL certificate from a `.pfx` file by specifying the certificate path and password in the **Kestrel configuration**. This allows the Web API to serve HTTPS traffic using the specified certificate. You can configure it either in **code** (`Program.cs`) or in **configuration files** (`appsettings.json`).  
 
@@ -254,8 +254,8 @@ In ASP.NET Core Web API, you can configure **Kestrel** to use an SSL certificate
       - ListenAnyIP(5001): Kestrel will listen on port 5001 for HTTPS.
       - UseHttps(): Specifies the .pfx certificate path and its password.
 
-  - Option 2: Configure in appsettings.json
-    ```csharp
+ - Option 2: Configure in appsettings.json
+   ```csharp
          {
          "Kestrel": {
            "Endpoints": {
@@ -269,6 +269,7 @@ In ASP.NET Core Web API, you can configure **Kestrel** to use an SSL certificate
            }
          }
        }
+    
 - Then in `Program.cs`, just load the configuration:
   ```csharp
       var builder = WebApplication.CreateBuilder(args);
@@ -289,7 +290,7 @@ In ASP.NET Core Web API, you can configure **Kestrel** to use an SSL certificate
 
 ---
 
-### What is mutual TLS (mTLS), and when would you use it in an API?
+### What is mutual TLS (mTLS) and when would you use it in an API?
 
 Mutual TLS (mTLS) is a **security mechanism where both the client and server authenticate each other using SSL/TLS certificates**. Unlike standard TLS, where only the server is authenticated, mTLS requires the client to present a valid certificate as well.  
 
