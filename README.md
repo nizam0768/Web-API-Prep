@@ -8,6 +8,8 @@
 6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#How-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
 7. [In ASP DOT NET Core Web API how can you configure Kestrel to use a certificate from a pfx file?](#In-ASP-DOT-NET-Core-Web-API-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-pfx-file)
 8.  [What is mutual TLS mTLS and when would you use it in an API?](#What-is-mutual-TLS-mTLS-and-when-would-you-use-it-in-an-API)
+9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code?)
+10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-ecurity-in-APIs)
 
 What do you mean by ASP.NET Web API?
 
@@ -328,4 +330,147 @@ You would use mTLS in APIs where **both parties need to verify each other’s id
 
 ---
 
+### How do you validate a client certificate in your Web API code?
 
+You can enforce and validate client certificates in your Web API using **Kestrel**. This is useful for **mutual TLS (mTLS)** authentication.
+
+1. Configure Kestrel to Require Client Certificates
+   ```csharp
+      using Microsoft.AspNetCore.Server.Kestrel.Https;
+      using System.Security.Cryptography.X509Certificates;
+      
+      var builder = WebApplication.CreateBuilder(args);
+      
+      builder.WebHost.ConfigureKestrel(options =>
+      {
+          options.ConfigureHttpsDefaults(httpsOptions =>
+          {
+              httpsOptions.ClientCertificateMode = ClientCertificateMode.RequireCertificate;
+              httpsOptions.ClientCertificateValidation = (certificate, chain, errors) =>
+              {
+                  return ValidateClientCertificate(certificate, chain, errors);
+              };
+          });
+      });
+      
+      var app = builder.Build();
+      
+      app.MapGet("/", () => "Hello World!");
+      
+      app.Run();
+      
+      // Custom validation logic
+      bool ValidateClientCertificate(X509Certificate2 cert, X509Chain chain, SslPolicyErrors errors)
+      {
+          if (cert.NotBefore > DateTime.UtcNow || cert.NotAfter < DateTime.UtcNow)
+              return false;
+      
+          var trustedIssuer = "CN=MyTrustedCA";
+          if (cert.Issuer != trustedIssuer)
+              return false;
+      
+          var validThumbprints = new[] { "ABC123...", "DEF456..." };
+          if (!validThumbprints.Contains(cert.Thumbprint))
+              return false;
+      
+          return chain.Build(cert) && errors == SslPolicyErrors.None;
+      }
+   
+2. Access the Client Certificate in Controllers
+   ```csharp
+      [ApiController]
+      [Route("api/[controller]")]
+      public class SampleController : ControllerBase
+      {
+          [HttpGet("certinfo")]
+          public IActionResult GetCertInfo()
+          {
+              var clientCert = HttpContext.Connection.ClientCertificate;
+              if (clientCert == null)
+                  return Unauthorized("Client certificate required.");
+      
+              return Ok(new
+              {
+                  clientCert.Subject,
+                  clientCert.Issuer,
+                  clientCert.Thumbprint,
+                  clientCert.NotBefore,
+                  clientCert.NotAfter
+              });
+          }
+      }
+3. Best Practices
+- Trust certificates only from known CAs.
+- Validate certificate expiry and revocation (CRL/OCSP).
+- Use mTLS for full client-server authentication.
+
+---
+
+### Transport Level Security TLS vs Message Level Security in APIs?
+
+When securing APIs, there are two main approaches:
+
+---
+
+1. Transport-Level Security (TLS)
+
+   **Definition:**  
+   - Security is applied to the **entire communication channel**.  
+   - Commonly implemented using **HTTPS (HTTP over TLS/SSL)**.
+   
+   **Characteristics:**
+   
+   | Feature | TLS |
+   |---------|-----|
+   | Scope | Entire transport channel |
+   | Encryption | All data in transit is encrypted |
+   | Authentication | Server (mandatory), Client (optional for mTLS) |
+   | Protocol | TLS/SSL over HTTP, TCP |
+   | Common Use | HTTPS REST APIs |
+
+   Example in ASP.NET Core (Kestrel HTTPS):
+    ```csharp
+         webBuilder.ConfigureKestrel(options =>
+         {
+             options.ListenAnyIP(443, listenOptions =>
+             {
+                 listenOptions.UseHttps("cert.pfx", "certPassword");
+             });
+         });
+2. Message-Level Security
+   **Definition:**
+   - Security is applied directly to individual messages, independent of the transport.
+   - Common in SOAP (WS-Security) or REST APIs using signed/encrypted payloads.
+      | Feature        | Message-Level Security                              |
+      |----------------|----------------------------------------------------|
+      | Scope          | Individual messages                                |
+      | Encryption     | Only the message or parts of it                    |
+      | Authentication | Digital signatures or tokens                       |
+      | Protocol       | SOAP WS-Security, JSON encryption, JWT            |
+      | Common Use     | Enterprise SOAP APIs, sensitive messages          |
+     
+   Example in ASP.NET Core (JWT for message-level security):
+
+   ```csharp
+      services.AddAuthentication(options =>
+      {
+          options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+          options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+      })
+      .AddJwtBearer(options =>
+      {
+          options.TokenValidationParameters = new TokenValidationParameters
+          {
+              ValidateIssuer = true,
+              ValidateAudience = true,
+              ValidateLifetime = true,
+              ValidateIssuerSigningKey = true,
+              ValidIssuer = "https://myapi.com",
+              ValidAudience = "https://myapi.com",
+              IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes("SuperSecretKey"))
+          };
+      });
+
+**Summary)):
+- TLS: Protects the channel (like locking a door).
+- Message-Level Security: Protects the message itself (like putting sensitive documents in a secure envelope).
