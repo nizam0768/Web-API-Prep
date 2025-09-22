@@ -6,8 +6,8 @@
 4. [Can you explain the difference between a self-signed certificate and a CA-issued certificate?](#Can-you-explain-the-difference-between-a-self-signed-certificate-and-a-CA-issued-certificate)
 5. [How do you configure a Web API to use HTTPS only?](#How-do-you-configure-a-Web-API-to-use-HTTPS-only)
 6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#How-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
-7. [In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a .pfx file?](#In-ASP.NET-Core-Web-API,-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-.pfx-file)
-8.  [What is mutual TLS (mTLS), and when would you use it in an API?](#What-is-mutual-TLS-(mTLS),-and-when-would-you-use-it-in-an-API)
+7. [In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a .pfx file?](#In-ASP.NET-Core-Web-API,-how-can-you-configure-Kestrel-to-use-a-certificate-from-a.pfx-file)
+8.  [What is mutual TLS (mTLS), and when would you use it in an API?](#What-is-mutual-TLS-(mTLS),and-when-would-you-use-it-in-an-API)
 
 What do you mean by ASP.NET Web API?
 
