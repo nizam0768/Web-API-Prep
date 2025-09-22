@@ -8,8 +8,8 @@
 6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#How-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
 7. [In ASP DOT NET Core Web API how can you configure Kestrel to use a certificate from a pfx file?](#In-ASP-DOT-NET-Core-Web-API-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-pfx-file)
 8.  [What is mutual TLS mTLS and when would you use it in an API?](#What-is-mutual-TLS-mTLS-and-when-would-you-use-it-in-an-API)
-9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code?)
-10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-ecurity-in-APIs)
+9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code)
+10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
 
 What do you mean by ASP.NET Web API?
 
@@ -400,9 +400,9 @@ You can enforce and validate client certificates in your Web API using **Kestrel
           }
       }
 3. Best Practices
-- Trust certificates only from known CAs.
-- Validate certificate expiry and revocation (CRL/OCSP).
-- Use mTLS for full client-server authentication.
+   - Trust certificates only from known CAs.
+   - Validate certificate expiry and revocation (CRL/OCSP).
+   - Use mTLS for full client-server authentication.
 
 ---
 
@@ -471,6 +471,6 @@ When securing APIs, there are two main approaches:
           };
       });
 
-**Summary)):
+**Summary**:
 - TLS: Protects the channel (like locking a door).
 - Message-Level Security: Protects the message itself (like putting sensitive documents in a secure envelope).
