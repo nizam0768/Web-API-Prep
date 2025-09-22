@@ -1,7 +1,7 @@
 # ASP.NET Web API – Interview Q&A
 
-1. [🙋‍♂️ What do you mean by ASP.NET Web API?](#What-do-you-mean-by-ASP.NET-Web-API)
-2. [Why do we use Certificates in a Web API?](#Why-do-we-use-Certificates-in-a-Web-API)
+1. [🙋‍♂️ What do you mean by ASP.NET Web API?](#🙋‍♂️-What-do-you-mean-by-ASP.NET-Web-API)
+2. [🙋‍♂️ Why do we use Certificates in a Web API?](#🙋‍♂️-Why-do-we-use-Certificates-in-a-Web-API)
 3. [What is the difference between HTTP and HTTPS?](#What-is-the-difference-between-HTTP-and-HTTPS)
 4. [Can you explain the difference between a self-signed certificate and a CA-issued certificate?](#Can-you-explain-the-difference-between-a-self-signed-certificate-and-a-CA-issued-certificate)
 5. [How do you configure a Web API to use HTTPS only?](#How-do-you-configure-a-Web-API-to-use-HTTPS-only)
