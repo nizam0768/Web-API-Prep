@@ -1,6 +1,6 @@
 # ASP.NET Web API – Interview Q&A
 
-1. [What do you mean by ASP.NET Web API?](#What-do-you-mean-by-ASP.NET-Web-API)
+1. [🙋‍♂️ What do you mean by ASP.NET Web API?](#What-do-you-mean-by-ASP.NET-Web-API)
 2. [Why do we use Certificates in a Web API?](#Why-do-we-use-Certificates-in-a-Web-API)
 3. [What is the difference between HTTP and HTTPS?](#What-is-the-difference-between-HTTP-and-HTTPS)
 4. [Can you explain the difference between a self-signed certificate and a CA-issued certificate?](#Can-you-explain-the-difference-between-a-self-signed-certificate-and-a-CA-issued-certificate)
@@ -9,7 +9,7 @@
 7. [In ASP DOT NET Core Web API how can you configure Kestrel to use a certificate from a pfx file?](#In-ASP-DOT-NET-Core-Web-API-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-pfx-file)
 8.  [What is mutual TLS mTLS and when would you use it in an API?](#What-is-mutual-TLS-mTLS-and-when-would-you-use-it-in-an-API)
 9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code)
-10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
+10. [🙋‍♂️ Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
 
 ### 🙋‍♂️ What do you mean by ASP.NET Web API?
 
