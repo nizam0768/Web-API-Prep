@@ -1,6 +1,6 @@
 # ASP.NET Web API – Interview Q&A
 
-1. [What do you mean by ASP.NET Web API?](#-What-do-you-mean-by-ASP.NET-Web-API)
+1. [What do you mean by ASP DOT NET Web API?](#-What-do-you-mean-by-ASP-DOT-NET-Web-API)
 2. [Why do we use Certificates in a Web API?](#-Why-do-we-use-Certificates-in-a-Web-API)
 3. [What is the difference between HTTP and HTTPS?](#What-is-the-difference-between-HTTP-and-HTTPS)
 4. [Can you explain the difference between a self-signed certificate and a CA-issued certificate?](#Can-you-explain-the-difference-between-a-self-signed-certificate-and-a-CA-issued-certificate)
@@ -11,7 +11,7 @@
 9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code)
 10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
 
-### What do you mean by ASP.NET Web API?
+### What do you mean by ASP DOT NET Web API?
 
 --- 
 
@@ -50,7 +50,7 @@ ASP.NET Web API is a powerful tool for building scalable, RESTful web services u
 
 ---
 
-###  🙋‍♂️ Why do we use Certificates in a Web API?
+### Why do we use Certificates in a Web API?
 
 We use certificates in a Web API primarily for **secure communication** and **authentication**. Certificates ensure that the API traffic is **encrypted using SSL/TLS**, which prevents sensitive data from being intercepted. They also help in verifying the **identity of the server or client**—ensuring that consumers are talking to the right API and not an imposter. In some cases, mutual certificates are used, where both the client and server authenticate each other.  
 
