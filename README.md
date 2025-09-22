@@ -5,8 +5,8 @@
 3. [What is the difference between HTTP and HTTPS?](#What-is-the-difference-between-HTTP-and-HTTPS)
 4. [Can you explain the difference between a self-signed certificate and a CA-issued certificate?](#Can-you-explain-the-difference-between-a-self-signed-certificate-and-a-CA-issued-certificate)
 5. [How do you configure a Web API to use HTTPS only?](#How-do-you-configure-a-Web-API-to-use-HTTPS-only)
-6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#ow-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
-7. [In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a .pfx file?](#In-ASP.NET-Core-Web-API,-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-.pfx-file?)
+6. [How do you install and bind an SSL certificate in IIS for a Web API project?](#How-do-you-install-and-bind-an-SSL-certificate-in-IIS-for-a-Web-API-project)
+7. [In ASP.NET Core Web API, how can you configure Kestrel to use a certificate from a .pfx file?](#In-ASP.NET-Core-Web-API,-how-can-you-configure-Kestrel-to-use-a-certificate-from-a-.pfx-file)
 8.  [What is mutual TLS (mTLS), and when would you use it in an API?](#What-is-mutual-TLS-(mTLS),-and-when-would-you-use-it-in-an-API)
 
 What do you mean by ASP.NET Web API?
@@ -233,42 +233,42 @@ In ASP.NET Core Web API, you can configure **Kestrel** to use an SSL certificate
 
 ### Detailed Explanation
 
-#### Option 1: Configure in Program.cs (Code)
+ #### Option 1: Configure in Program.cs (Code)
     ```csharp
-    var builder = WebApplication.CreateBuilder(args);
-    
-    // Configure Kestrel to use a PFX certificate
-    builder.WebHost.ConfigureKestrel(options =>
-    {
-        options.ListenAnyIP(5001, listenOptions =>
-        {
-            listenOptions.UseHttps("path/to/your/certificate.pfx", "your-pfx-password");
-        });
-    });
-    
-    var app = builder.Build();
-    
-    app.MapControllers();
-    app.Run();
-    
-- ListenAnyIP(5001): Kestrel will listen on port 5001 for HTTPS.
-- UseHttps(): Specifies the .pfx certificate path and its password.
+          var builder = WebApplication.CreateBuilder(args);
+          
+          // Configure Kestrel to use a PFX certificate
+          builder.WebHost.ConfigureKestrel(options =>
+          {
+              options.ListenAnyIP(5001, listenOptions =>
+              {
+                  listenOptions.UseHttps("path/to/your/certificate.pfx", "your-pfx-password");
+              });
+          });
+          
+          var app = builder.Build();
+          
+          app.MapControllers();
+          app.Run();
+          
+      - ListenAnyIP(5001): Kestrel will listen on port 5001 for HTTPS.
+      - UseHttps(): Specifies the .pfx certificate path and its password.
 
-### Option 2: Configure in appsettings.json
+ #### Option 2: Configure in appsettings.json
     ```csharp
-      {
-      "Kestrel": {
-        "Endpoints": {
-          "Https": {
-            "Url": "https://localhost:5001",
-            "Certificate": {
-              "Path": "path/to/your/certificate.pfx",
-              "Password": "your-pfx-password"
-            }
-          }
-        }
-      }
-    }
+         {
+         "Kestrel": {
+           "Endpoints": {
+             "Https": {
+               "Url": "https://localhost:5001",
+               "Certificate": {
+                 "Path": "path/to/your/certificate.pfx",
+                 "Password": "your-pfx-password"
+               }
+             }
+           }
+         }
+       }
 - Then in `Program.cs`, just load the configuration:
   ```csharp
       var builder = WebApplication.CreateBuilder(args);
@@ -324,4 +324,7 @@ You would use mTLS in APIs where **both parties need to verify each other’s id
             httpsOptions.CheckCertificateRevocation = true;
         });
     });
+
+---
+
 
