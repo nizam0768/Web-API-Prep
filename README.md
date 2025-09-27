@@ -16,6 +16,7 @@
 14. [What is Cross Site Scripting XSS attack and how does ASP Dot NET protect against it?](#What-is-Cross-Site-Scripting-XSS-attack-and-how-does-ASP-Dot-NET-protect-against-it)
 15. [How can ASP DotNET Identity be customized to support multi factor authentication options like email SMS and authenticator apps?
 ](#How-can-ASP-DotNET-Identity-be-customized-to-support-multi-factor-authentication-options-like-email-SMS-and-authenticator-apps)
+16. [How does the CORS Cross Origin Resource Sharing feature in ASP Dot NET help in enhancing the security of web applications?](#How-does-the-CORS-Cross-Origin-Resource-Sharing-feature-in-ASP-Dot-NET-help-in-enhancing-the-security-of-web-applications)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -598,4 +599,33 @@ By integrating security trimming with menu controls, your ASP.NET application pr
 ---
 
 This completes some critical ASP.NET security aspects like authentication, XSS prevention, and MFA customization. Further topics include Data Protection API and Content Security Policy for advanced interview preparation.
+
+---
+
+### How does the CORS Cross Origin Resource Sharing feature in ASP Dot NET help in enhancing the security of web applications?
+
+Cross-Origin Resource Sharing (CORS) is a security feature that enables web applications to control which external domains are allowed access to their resources. By default, web browsers enforce a same-origin policy that restricts resources from being accessed by scripts or APIs originating from different domains. However, for legitimate use cases like fetching data from a public API or loading resources from a content delivery network (CDN), CORS provides a mechanism to relax the cross-origin restrictions.
+
+In ASP.NET, the CORS feature can be configured to define:
+
+- Allowed origins (domains that can access your web application’s resources).  
+- Allowed HTTP methods (GET, POST, PUT, DELETE, etc.).  
+- Allowed request headers, like `Authorization` or custom headers.  
+- Whether credentials (like cookies) are allowed.  
+
+CORS helps enhance the security of your web application by:
+
+- Providing granular control over cross-origin resource sharing, ensuring that only trusted domains can access your web application’s resources.  
+- Preventing unauthorized access to sensitive data from other domains, reducing the risk of data leakage.  
+
+To implement CORS in an ASP.NET Core application, you can use built-in middleware by following these steps:
+
+1. In the `Startup.cs` file, add CORS services by calling `services.AddCors()` in the `ConfigureServices()` method.  
+2. Define the CORS policy by specifying allowed origins, methods, and headers.  
+3. In the `Configure()` method, enable CORS by calling `app.UseCors()` with the policy name.  
+
+By properly configuring CORS, you can strike a balance between security and cross-domain interoperability in your ASP.NET web application.
+
+---
+
 
