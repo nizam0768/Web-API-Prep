@@ -17,6 +17,7 @@
 15. [How can ASP DotNET Identity be customized to support multi factor authentication options like email SMS and authenticator apps?
 ](#How-can-ASP-DotNET-Identity-be-customized-to-support-multi-factor-authentication-options-like-email-SMS-and-authenticator-apps)
 16. [How does the CORS Cross Origin Resource Sharing feature in ASP Dot NET help in enhancing the security of web applications?](#How-does-the-CORS-Cross-Origin-Resource-Sharing-feature-in-ASP-Dot-NET-help-in-enhancing-the-security-of-web-applications)
+17. [Describe the process of securely storing passwords in ASP Dot NET covering techniques like hashing salting and using purpose built libraries?](#Describe-the-process-of-securely-storing-passwords-in-ASP-Dot-NET-covering-techniques-like-hashing-salting-and-using-purpose-built-libraries)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -628,4 +629,18 @@ By properly configuring CORS, you can strike a balance between security and cros
 
 ---
 
+### Describe the process of securely storing passwords in ASP Dot NET covering techniques like hashing salting and using purpose built libraries?
+ 
+Storing passwords securely in ASP.NET involves multiple techniques that make it difficult for malicious users to retrieve the original password from a stored representation.
+
+- **Hashing:** The process of converting a password input into a fixed-length string of characters. Hashing guarantees that even a small change in the input leads to a completely different hash output. It is important to use a strong cryptographic hashing algorithm like SHA-256, SHA-3, or bcrypt.  
+- **Salting:** A random value, known as a salt, is generated and combined with the password before hashing. This ensures that even if two users have the same password, their salted hashes will be different. Salting prevents attackers from performing precomputed dictionary attacks and makes brute-force attempts more time-consuming.  
+- **Password stretching:** This technique involves hashing the password multiple times (iterations) with the salt. It slows down the hashing process, making it computationally expensive for an attacker to perform a brute-force attack.  
+
+To simplify handling these processes, you can use purpose-built libraries available in ASP.NET:
+
+- **ASP.NET Identity:** The default membership system for ASP.NET applications comes with secure password hashing, salting, and stretching built-in, using the PBKDF2 algorithm.  
+- **BCrypt.NET:** A popular NuGet package for handling password hashing and verification using the bcrypt algorithm.  
+
+By using a combination of hashing, salting, and password stretching, along
 
