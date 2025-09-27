@@ -10,6 +10,7 @@
 8.  [What is mutual TLS mTLS and when would you use it in an API?](#What-is-mutual-TLS-mTLS-and-when-would-you-use-it-in-an-API)
 9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code)
 10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
+11. [In the context of ASP DOT NET Security what are the main differences between Role Based Security and Claims Based Security? Provide some scenarios where each should be implemented](#In-the-context-of-ASP-DOT-NET-Security-what-are-the-main-differences-between-Role-Based-Security-and-Claims-Based-Security-Provide-some-scenarios-where-each-should-be-implemented)
 
 ### What do you mean by ASP DOT NET Web API?
 
@@ -474,3 +475,29 @@ When securing APIs, there are two main approaches:
 **Summary**:
 - TLS: Protects the channel (like locking a door).
 - Message-Level Security: Protects the message itself (like putting sensitive documents in a secure envelope).
+
+---
+
+### In the context of ASP DOT NET Security what are the main differences between Role Based Security and Claims Based Security? Provide some scenarios where each should be implemented
+
+## Role-Based Security (RBS) vs Claims-Based Security (CBS)
+
+Role-Based Security (RBS) and Claims-Based Security (CBS) are two different approaches to dealing with authorization and access control in ASP.NET applications.  
+
+### Role-Based Security (RBS)
+- Focuses on granting or denying access based on **user roles** (e.g., admin, user, etc.).
+- The application checks whether a user belongs to a specific role before granting access to certain resources.
+- Roles are usually static and defined within the code or a database, such as SQL Server or Active Directory.
+- **Scenarios**: Ideal for simple applications, with clearly defined user roles, and a limited number of permissions.
+
+### Claims-Based Security (CBS)
+- Focuses on granting or denying access based on **claims** (e.g., name, email, group, etc.).
+- Claims are pieces of data related to the user’s identity, and they can be extended as needed.
+- Can work with external identity providers (IdP) like Facebook, Google, or a custom IdP.
+- Allows for more fine-grained access control, based on user attributes instead of roles.
+- **Scenarios**: Ideal for complex applications, with multiple user types, numerous permissions, and granular access control requirements.
+
+### Summary
+- **RBS** is more suitable for smaller applications with a limited number of roles and permissions.  
+- **CBS** is more versatile for complex systems and modern applications that need to scale and provide fine-grained authorization rules.
+
