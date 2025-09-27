@@ -11,7 +11,7 @@
 9.  [How do you validate a client certificate in your Web API code?](#How-do-you-validate-a-client-certificate-in-your-Web-API-code)
 10. [Transport Level Security TLS vs Message Level Security in APIs?](#Transport-Level-Security-TLS-vs-Message-Level-Security-in-APIs)
 11. [In the context of ASP DOT NET Security what are the main differences between Role Based Security and Claims Based Security? Provide some scenarios where each should be implemented](#In-the-context-of-ASP-DOT-NET-Security-what-are-the-main-differences-between-Role-Based-Security-and-Claims-Based-Security-Provide-some-scenarios-where-each-should-be-implemented)
-
+12. [What is Cross Site Request Forgery (CSRF) attack and how does ASP Dot NET help prevent it?](#What-is-Cross-Site-Request-Forgery-(CSRF)-attack-and-how-does-ASP-Dot-NET-help-prevent-it)
 ### What do you mean by ASP DOT NET Web API?
 
 --- 
@@ -501,3 +501,19 @@ Role-Based Security (RBS) and Claims-Based Security (CBS) are two different appr
 - **RBS** is more suitable for smaller applications with a limited number of roles and permissions.  
 - **CBS** is more versatile for complex systems and modern applications that need to scale and provide fine-grained authorization rules.
 
+---
+
+### What is Cross Site Request Forgery (CSRF) attack and how does ASP Dot NET help prevent it?
+ 
+Cross-Site Request Forgery (CSRF) is a security attack where an attacker tricks a user into executing unintended actions on a web application, while they’re authenticated. For instance, an attacker might forge a request to transfer funds from the victim’s account to the attacker’s account.
+
+ASP.NET helps prevent CSRF attacks by using Anti-Forgery Tokens. These tokens involve:
+
+- Generating a unique token for each user session.  
+- Storing this token on the server and embedding it as a hidden field in HTML forms.  
+- Encrypting and validating the token when the form is submitted back to the server.  
+- If the token is missing or doesn’t match the stored value, the server will reject the request as malicious.  
+
+By validating the anti-forgery token in each HTTP POST request, ASP.NET ensures that the request originates from the original application and not from third-party sites.
+
+---
