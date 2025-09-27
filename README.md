@@ -13,6 +13,7 @@
 11. [In the context of ASP DOT NET Security what are the main differences between Role Based Security and Claims Based Security? Provide some scenarios where each should be implemented](#In-the-context-of-ASP-DOT-NET-Security-what-are-the-main-differences-between-Role-Based-Security-and-Claims-Based-Security-Provide-some-scenarios-where-each-should-be-implemented)
 12. [What is Cross Site Request Forgery CSRF attack and how does ASP Dot NET help prevent it?](#What-is-Cross-Site-Request-Forgery-CSRF-attack-and-how-does-ASP-Dot-NET-help-prevent-it)
 13. [Explain the various types of authentication methods provided by ASP Dot NET and how can you choose the most appropriate method for your web application?](#Explain-the-various-types-of-authentication-methods-provided-by-ASP-Dot-NET-and-how-can-you-choose-the-most-appropriate-method-for-your-web-application)
+14. [What is Cross Site Scripting XSS attack and how does ASP Dot NET protect against it?](#What-is-Cross-Site-Scripting-XSS-attack-and-how-does-ASP-Dot-NET-protect-against-it)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -548,3 +549,18 @@ ASP.NET offers various authentication methods to tailor the security needs of di
 - If your application targets a Windows-based intranet environment, use **Windows Authentication**.  
 - For public-facing websites with custom user management, use **Forms Authentication**.  
 - If you need to provide SSO for multiple applications or utilize external IdPs, use **OAuth, OpenID Connect, or SAML**.  
+
+---
+
+### What is Cross Site Scripting XSS attack and how does ASP Dot NET protect against it?
+
+Cross-Site Scripting (XSS) is a security attack where an attacker injects malicious scripts (typically JavaScript) into trusted websites. The main aim is to steal sensitive information (like session cookies or personal data) from users who visit the compromised website.
+
+ASP.NET protects against XSS attacks by employing the following countermeasures:
+
+- **Input validation:** Validate all user inputs, especially those that will be rendered as HTML. Validate data length, type, format, and range to minimize the risk of accepting malicious input.  
+- **Output encoding:** Encode potentially unsafe characters in user-generated content, such as HTML and JavaScript, before rendering it on the page. Use HTML encoding functions like `Html.Encode()` or `HttpUtility.HtmlEncode()`.  
+- **Content Security Policy (CSP):** Create a policy that restricts the browser from executing scripts that don’t adhere to the policy. With CSP, define the allowed sources of scripts and other resources, making it difficult for attackers to inject malicious content.  
+- **Request validation:** Activate the built-in request validation feature in ASP.NET that blocks any requests containing potentially unsafe content by default.  
+
+By implementing these security measures, developers can safeguard their ASP.NET applications from XSS attacks.
