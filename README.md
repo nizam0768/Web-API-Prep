@@ -25,6 +25,9 @@
 21. [How can you audit and log security events in an ASP Dot NET application using tools like Event ID ILogger and EventSource?](#How-can-you-audit-and-log-security-events-in-an-ASP-Dot-NET-application-using-tools-like-Event-ID-ILogger-and-EventSource)
 22. [What is Authorization Code Flow in the context of OAuth 2 and how can it be implemented in an ASP Dot NET application for improving security?](#What-is-Authorization-Code-Flow-in-the-context-of-OAuth-2-and-how-can-it-be-implemented-in-an-ASP-Dot-NET-application-for-improving-security)
 23. [What are the benefits of using JSON Web Tokens JWT for authentication and authorization in ASP Dot NET applications and how can you implement it?](#What-are-the-benefits-of-using-JSON-Web-Tokens-JWT-for-authentication-and-authorization-in-ASP-Dot-NET-applications-and-howcan-you-implement-it)
+24. [Describe what an Insecure Direct Object Reference IDOR vulnerability is and how can you prevent it in an ASP Dot NET application?](#Describe-what-an-Insecure-Direct-Object-Reference-IDOR-vulnerability-is-and-how-can-you-prevent-it-in-an-ASP-Dot-NET-application)
+25. [Explain the concept of Security by Design and provide examples of how it can be integrated into the development process for ASP Dot NET applications](#Explain-the-concept-of-Security-by-Design-and-provide-examples-of-how-it-can-be-integrated-into-the-development-process-for-ASP-Dot-NET-applications)
+26. [How can you use tools like Dependency Checking in your ASP Dot NET application to ensure that third party libraries and components do not introduce security vulnerabilities?](#How-can-you-use-tools-like-Dependency-Checking-in-your-ASP-Dot-NET-application-to-ensure-that-third-party-libraries-and-components-do-not-introduce-security-vulnerabilities)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -782,3 +785,47 @@ To implement JWT authentication and authorization in your ASP.NET application, f
 
 By using JWT for authentication and authorization in your ASP.NET application, you can achieve a scalable, stateless, and decentralized security solution.
 
+---
+
+### Describe what an Insecure Direct Object Reference IDOR vulnerability is and how can you prevent it in an ASP Dot NET application?
+ 
+Insecure Direct Object Reference (IDOR) is a security vulnerability that occurs when an application directly exposes internal object references (like file paths, database records, or keys) to users without validating proper access rights. An attacker can manipulate these references to access unauthorized resources.
+
+To prevent IDOR vulnerabilities in an ASP.NET application, take the following measures:
+
+- **Use indirect object references:** Instead of using direct object references, create indirect references like indexes or mappings that don’t reveal actual system-level identifiers. Ensure the mapping is unique per user session and not predictable.  
+- **Validate access permissions:** Always verify that the user has the necessary access rights to perform actions on the specified resources. Check user roles, claims, or access control lists (ACL) to ensure proper authorization.  
+- **Perform input validation:** Validate the user input to prevent injection of unauthorized object references. Reject any unexpected or malformed inputs.  
+
+By implementing these practices in your ASP.NET application, you can prevent IDOR vulnerabilities and protect sensitive resources from unauthorized access.
+
+---
+
+### Explain the concept of Security by Design and provide examples of how it can be integrated into the development process for ASP Dot NET applications
+
+Security by Design is a proactive approach to building software where security considerations and best practices are integrated throughout the entire development lifecycle. It encourages developers to consider security from the initial design phase, focusing on secure architecture and coding practices to minimize vulnerabilities.
+
+To integrate Security by Design into the development process of an ASP.NET application, follow these practices:
+
+- **Conduct threat modeling:** Identify potential threats and vulnerabilities in your application’s design and architecture. Evaluate risks and prioritize security measures accordingly.  
+- **Incorporate secure coding practices:** Follow guidelines on writing secure code for ASP.NET applications, such as validating user input, using parameterized queries, and leveraging built-in security features like the Data Protection API.  
+- **Perform regular code reviews:** Conduct periodic code reviews to identify security vulnerabilities and ensure adherence to secure coding practices.  
+- **Automate security testing:** Integrate security testing tools like static analysis (SAST) and dynamic analysis (DAST) into your continuous integration and development (CI/CD) pipeline to identify vulnerabilities early in the development process.  
+- **Training and awareness:** Ensure developers are aware of current security best practices and participate in ongoing security training.  
+
+By adopting Security by Design in your ASP.NET application development process, you can reduce the likelihood of security vulnerabilities and improve the overall security posture of your application.  
+
+---
+
+### How can you use tools like Dependency Checking in your ASP Dot NET application to ensure that third party libraries and components do not introduce security vulnerabilities?
+
+Using third-party libraries and components in an ASP.NET application is common to speed up development time. However, these dependencies could introduce security vulnerabilities if not adequately checked and managed. Dependency Checking tools can help you identify and mitigate potential risks related to third-party libraries.
+
+To use Dependency Checking in your ASP.NET application:
+
+- **Choose a Dependency Checking tool:** Select an appropriate tool that fits your needs and supports your technology stack, such as OWASP Dependency Check, Snyk, or WhiteSource.  
+- **Integrate Dependency Checking into your development process:** Incorporate the chosen tool into your build process, CI/CD pipeline, or development environment. Configure the tool to check dependencies at regular intervals or upon specific triggers.  
+- **Monitor and analyze the results:** Analyze the output of the Dependency Checking tool and take actions to mitigate vulnerabilities. This can include updating libraries to a secure version, applying patches, or replacing the dependency with a more secure alternative.  
+- **Maintain an inventory of dependencies:** Keep an up-to-date inventory of all third-party libraries and components used in your application, including their versions and patches. This helps in managing dependencies and tracking potential vulnerabilities.  
+
+By using Dependency Checking tools in your ASP.NET application, you can minimize the risk of security vulnerabilities introduced by third-party libraries and ensure a secure development process.
