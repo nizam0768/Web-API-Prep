@@ -19,6 +19,8 @@
 16. [How does the CORS Cross Origin Resource Sharing feature in ASP Dot NET help in enhancing the security of web applications?](#How-does-the-CORS-Cross-Origin-Resource-Sharing-feature-in-ASP-Dot-NET-help-in-enhancing-the-security-of-web-applications)
 17. [Describe the process of securely storing passwords in ASP Dot NET covering techniques like hashing salting and using purpose built libraries?](#Describe-the-process-of-securely-storing-passwords-in-ASP-Dot-NET-covering-techniques-like-hashing-salting-and-using-purpose-built-libraries)
 18. [Explain how the Open Web Application Security Project OWASP Top 10 can impact ASP Dot NET and describe some ways to assess and mitigate these risks.](#Explain-how-the-Open-Web-Application-Security-Project-OWASP-Top-10-can-impact-ASP-Dot-NET-and-describe-some-ways-to-assess-and-mitigate-these-risks)
+19. [How does ASP Dot NET encryption and decryption feature help in securing sensitive data and provide a brief overview of its implementation?
+](#How-does-ASP-Dot-NET-encryption-and-decryption-feature-help-in-securing-sensitive-data-and-provide-a-brief-overview-of-its-implementation)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -665,3 +667,18 @@ Examples of mitigating OWASP Top 10 risks in ASP.NET:
 - To protect against broken authentication (A2), use ASP.NET Identity with strong password policies and multi-factor authentication.  
 
 By being aware of the OWASP Top 10 and applying appropriate security measures, you increase the overall security posture of your ASP.NET application.
+
+---
+
+### How does ASP Dot NET encryption and decryption feature help in securing sensitive data and provide a brief overview of its implementation?
+
+ASP.NET encryption and decryption features help protect sensitive data by transforming it into a non-readable format (encryption) and converting it back to a readable format when required (decryption). This ensures that even if a malicious user gains access to the data, it remains unintelligible. Some common examples of sensitive data include API keys, connection strings, and user personal information.
+
+In ASP.NET, there are several ways to perform encryption and decryption:
+
+- **Data Protection API (DPAPI):** A built-in feature for encrypting and decrypting sensitive data, available in ASP.NET Core. You can use the `IDataProtectionProvider` interface to create an instance of `IDataProtector` for secure data protection.  
+- **Symmetric or Asymmetric encryption:** Use .NET cryptographic libraries like `Aes` (symmetric) or `RSACryptoServiceProvider` (asymmetric) to perform encryption and decryption. Symmetric encryption uses the same key for encryption and decryption, while asymmetric encryption uses a public-private key pair.  
+- **Secure String:** The .NET `SecureString` class can be used to store sensitive information like passwords in memory, encrypted by default to prevent memory dumping attacks.  
+
+Proper key management is essential when dealing with encryption and decryption. Ensure that encryption keys are securely stored and protected to maintain the overall security of your sensitive data.
+
