@@ -22,6 +22,7 @@
 19. [How does ASP Dot NET encryption and decryption feature help in securing sensitive data and provide a brief overview of its implementation?
 ](#How-does-ASP-Dot-NET-encryption-and-decryption-feature-help-in-securing-sensitive-data-and-provide-a-brief-overview-of-its-implementation)
 20. [What are some key considerations when configuring secure communication using HTTPS and TLS in an ASP Dot NET application?](#What-are-some-key-considerations-when-configuring-secure-communication-using-HTTPS-and-TLS-in-an-ASP-Dot-NET-application)
+21. [How can you audit and log security events in an ASP Dot NET application using tools like Event ID ILogger and EventSource?](#How-can-you-audit-and-log-security-events-in-an-ASP-Dot-NET-application-using-tools-like-Event-ID-ILogger-and-EventSource)
     
 ### What do you mean by ASP DOT NET Web API?
 
@@ -698,3 +699,37 @@ Using HTTPS and TLS in an ASP.NET application ensures secure communication by en
 
 By considering these aspects while configuring HTTPS and TLS, you ensure that your ASP.NET application’s communication remains secure and encrypted.
 
+---
+
+### How can you audit and log security events in an ASP Dot NET application using tools like Event ID ILogger and EventSource?
+ 
+Auditing and logging security events in an ASP.NET application is essential to monitor and detect threats, troubleshoot issues, and maintain a robust security posture. You can use different tools and techniques to handle security event logging in your application:
+
+- **Event ID:** Structure your logs using unique event IDs that represent specific security events, such as user authentication, authorization failures, or sensitive data access. This makes it easier to filter and analyze security logs.  
+- **ILogger:** The `ILogger` interface, available in ASP.NET Core, provides a built-in logging framework that can write logs to various outputs (console, file, or external services). Create custom log messages with appropriate log levels (Information, Warning, Error, etc.) for different security events.  
+  ```csharp
+         public class AccountController : Controller
+        {
+        private readonly ILogger _logger;
+    
+        public AccountController(ILogger<AccountController> logger)
+        {
+            _logger = logger;
+        }
+    
+        public IActionResult Login(LoginModel model)
+        {
+            // Perform login logic...
+            if (loginSuccess)
+            {
+                _logger.LogInformation("User {UserId} logged in.", model.Username);
+            }
+            else
+            {
+                _logger.LogWarning("Login failed for user {UserId}.", model.Username);
+            }
+        }
+    }
+- **EventSource:** The `EventSource` class, part of the .NET Framework, allows you to create custom events for your application. By using `EventSource`, you can define custom event data structures and log them with high performance. You can then use an event tracing tool like PerfView or Event Tracing for Windows (ETW) to analyze your security events.  
+
+Implementing a comprehensive logging strategy for your security events helps in timely detection, analysis, and resolution of potential security issues in your ASP.NET application.
